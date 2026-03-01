@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: trucky-backend
+    env: python
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn trucky.wsgi:application --bind 0.0.0.0:$PORT"
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: trucky-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: ALLOWED_HOSTS
+        value: "*"
+
+databases:
+  - name: trucky-db
+    databaseName: trucky
+    user: trucky_user
